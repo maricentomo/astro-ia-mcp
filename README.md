@@ -30,7 +30,7 @@ resultado e na raiz do serviço (`GET /`).
 | `/mcp` | Endpoint MCP (Streamable HTTP, sem estado) |
 | `/` | Nome, versão, licença, link do código-fonte e créditos |
 | `/health` | Teste de funcionamento |
-| `/.well-known/openai-apps-challenge` | Verificação de domínio da OpenAI (só responde se configurado) |
+| `/.well-known/openai-apps-challenge` | Verificação de domínio da OpenAI (texto puro, HTTP 200) |
 
 ## Busca de cidades (Nominatim / OpenStreetMap)
 
@@ -57,7 +57,7 @@ A cidade é convertida em coordenadas pelo [Nominatim](https://nominatim.org), s
 |---|---|---|
 | `PORT` | `8000` | Porta HTTP |
 | `LILITH_TIPO` | `media` | `media` ou `verdadeira` |
-| `OPENAI_APPS_CHALLENGE` | vazio | Código de verificação de domínio da OpenAI |
+| `OPENAI_APPS_CHALLENGE` | código de `mcp.portalurano.com.br` | Código de verificação de domínio da OpenAI. **Em outro domínio, defina o seu.** |
 | `SOURCE_CODE_URL` | `https://github.com/maricentomo/astro-ia-mcp` | Link do código-fonte exibido aos usuários. **Se você modificar e publicar o serviço, aponte para o seu código.** |
 | `GEOCODER_URL` | `https://nominatim.openstreetmap.org/search` | Provedor compatível com a API de busca do Nominatim |
 | `GEOCODER_USER_AGENT` | `AstroIA-MCP/<versão> (+<SOURCE_CODE_URL>)` | Identificação enviada ao provedor |

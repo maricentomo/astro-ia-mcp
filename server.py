@@ -119,13 +119,16 @@ async def health(_: Request) -> JSONResponse:
     return JSONResponse({"status": "ok", "versao": VERSAO})
 
 
+# Código de verificação de domínio da OpenAI para mcp.portalurano.com.br.
+# É público por natureza (a OpenAI o lê nesta URL). Quem publicar outra instância
+# deste código num domínio próprio deve definir OPENAI_APPS_CHALLENGE com o seu código.
+OPENAI_APPS_CHALLENGE_PADRAO = "nPRHe8ApgrZztM1lGCdCelYST4Q9Krr0DXROIVP-FLY"
+
+
 @server.custom_route("/.well-known/openai-apps-challenge", methods=["GET"], include_in_schema=False)
 async def openai_challenge(_: Request) -> PlainTextResponse:
-    # Código de verificação de domínio que a OpenAI mostra no painel. Configure no Easypanel.
-    token = os.getenv("OPENAI_APPS_CHALLENGE", "").strip()
-    if not token:
-        return PlainTextResponse("not configured", status_code=404)
-    return PlainTextResponse(token)
+    token = os.getenv("OPENAI_APPS_CHALLENGE", "").strip() or OPENAI_APPS_CHALLENGE_PADRAO
+    return PlainTextResponse(token, status_code=200, media_type="text/plain")
 
 
 app = server.streamable_http_app(json_response=True, stateless_http=True, host="0.0.0.0")
