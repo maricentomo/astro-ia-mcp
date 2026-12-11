@@ -8,8 +8,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# gcc + libc6-dev (cabeçalhos da libc, como math.h) para compilar o pyswisseph
-RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
+# gcc + g++ + libc6-dev (cabeçalhos da libc, como math.h) para compilar o pyswisseph,
+# que tem partes em C e C++ e não tem wheel pronta para Python 3.13
+RUN apt-get update && apt-get install -y --no-install-recommends gcc g++ libc6-dev \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt constraints.txt ./
