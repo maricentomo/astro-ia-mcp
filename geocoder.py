@@ -35,7 +35,7 @@ from collections import OrderedDict
 
 import requests
 
-VERSAO = "1.1.0"
+VERSAO = "1.1.1"
 CODIGO_FONTE = os.getenv("SOURCE_CODE_URL", "https://github.com/maricentomo/astro-ia-mcp").strip()
 
 NOMINATIM_PUBLICO = "https://nominatim.openstreetmap.org/search"

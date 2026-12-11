@@ -8,8 +8,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# gcc para compilar o pyswisseph caso não haja binário pronto
-RUN apt-get update && apt-get install -y --no-install-recommends gcc \
+# gcc + libc6-dev (cabeçalhos da libc, como math.h) para compilar o pyswisseph
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt constraints.txt ./

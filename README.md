@@ -71,16 +71,16 @@ A cidade é convertida em coordenadas pelo [Nominatim](https://nominatim.org), s
 
 ## Reproduzir esta versão
 
-Versão **1.1.0** (tag `v1.1.0` neste repositório).
+Versão **1.1.1** (tag `v1.1.1` neste repositório).
 
 ```bash
 git clone https://github.com/maricentomo/astro-ia-mcp.git
 cd astro-ia-mcp
-git checkout v1.1.0
+git checkout v1.1.1
 
 # Docker (o mesmo build usado em produção)
-docker build -t astro-ia-mcp:1.1.0 .
-docker run --rm -p 8000:8000 astro-ia-mcp:1.1.0
+docker build -t astro-ia-mcp:1.1.1 .
+docker run --rm -p 8000:8000 astro-ia-mcp:1.1.1
 
 # ou Python 3.13
 python -m venv .venv && . .venv/bin/activate
