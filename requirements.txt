@@ -1,0 +1,7 @@
+mcp==2.3.0
+pyswisseph==2.10.3.2
+timezonefinder==9.2.0
+pytz==2026.6
+requests==2.34.2
+uvicorn==0.56.0
+pydantic==2.14.4
